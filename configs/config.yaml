@@ -1,0 +1,28 @@
+# QueryWeb3 Configuration File
+
+server:
+  port: "8000"
+
+database:
+  host: "localhost"
+  port: "3306"
+  user: "root"
+  password: "password"
+  name: "query_web3"
+
+redis:
+  host: "localhost"
+  port: "6379"
+  password: ""
+  db: 0
+  pool_size: 100
+
+cors:
+  allowed_origins:
+    - "http://localhost:5173"
+    - "http://localhost:5174"
+    - "http://queryweb3.wmjtyd.net"
+    - "http://queryweb3.com"
+    - "http://www.queryweb3.com"
+    - "https://queryweb3.com"
+    - "https://www.queryweb3.com"

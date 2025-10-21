@@ -1,0 +1,47 @@
+[Unit]
+Description=QueryWeb3 Data Analysis Platform
+Documentation=https://github.com/query-web3/website
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=queryweb3
+Group=queryweb3
+ExecStart=/usr/local/bin/query-web3
+WorkingDirectory=/etc/query-web3
+Restart=always
+RestartSec=5
+
+# Environment variables configuration
+Environment=QUERY_WEB3_CONFIG_PATH=/etc/query-web3/config.yaml
+Environment=QUERY_WEB3_DATABASE_HOST=localhost
+Environment=QUERY_WEB3_DATABASE_PORT=3306
+Environment=QUERY_WEB3_DATABASE_USER=queryweb3
+Environment=QUERY_WEB3_DATABASE_PASSWORD=your_password
+Environment=QUERY_WEB3_DATABASE_NAME=query_web3
+Environment=QUERY_WEB3_REDIS_HOST=localhost
+Environment=QUERY_WEB3_REDIS_PORT=6379
+Environment=QUERY_WEB3_REDIS_PASSWORD=
+Environment=QUERY_WEB3_REDIS_DB=0
+Environment=QUERY_WEB3_SERVER_PORT=8000
+
+# Security configuration
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/etc/query-web3 /var/log/query-web3
+ReadOnlyPaths=/usr/local/bin/query-web3
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Logging configuration
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=query-web3
+
+[Install]
+WantedBy=multi-user.target
